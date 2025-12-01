@@ -130,8 +130,8 @@ namespace WinFormsApp1.Repository
                 using (SqlConnection connection = new SqlConnection(connectionString))
                 {
                     connection.Open();
-                    string sql = "UPDATE Clients" + "SET firstname = @firstname, lastname = @lastname," +
-                        "email = @email, phone = @phone, address = @address" + "WHERE id = @id";
+                    string sql = "UPDATE Clients SET firstname = @firstname, lastname = @lastname, " +
+                        "email = @email, phone = @phone, address = @address WHERE id = @id";
                     using (SqlCommand command = new SqlCommand(sql, connection))
                     {
                         command.Parameters.AddWithValue("@firstname", client.firstname);

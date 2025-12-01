@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             label1 = new Label();
-            bntedit = new Button();
+            bntadd = new Button();
             btnedit = new Button();
             bntdelete = new Button();
             Clientstable = new DataGridView();
@@ -47,15 +47,15 @@
             label1.Text = "List of Clients";
             label1.TextAlign = ContentAlignment.TopCenter;
             // 
-            // bntedit
+            // bntadd
             // 
-            bntedit.Location = new Point(28, 92);
-            bntedit.Name = "bntedit";
-            bntedit.Size = new Size(94, 29);
-            bntedit.TabIndex = 1;
-            bntedit.Text = "Add Clients";
-            bntedit.UseVisualStyleBackColor = true;
-            bntedit.Click += bntedit_Click;
+            bntadd.Location = new Point(28, 92);
+            bntadd.Name = "bntadd";
+            bntadd.Size = new Size(94, 29);
+            bntadd.TabIndex = 1;
+            bntadd.Text = "Add Clients";
+            bntadd.UseVisualStyleBackColor = true;
+            bntadd.Click += bntadd_Click;
             // 
             // btnedit
             // 
@@ -66,6 +66,7 @@
             btnedit.TabIndex = 2;
             btnedit.Text = "Edit client";
             btnedit.UseVisualStyleBackColor = true;
+            btnedit.Click += btnedit_Click;
             // 
             // bntdelete
             // 
@@ -76,6 +77,7 @@
             bntdelete.TabIndex = 3;
             bntdelete.Text = "Delete client";
             bntdelete.UseVisualStyleBackColor = true;
+            bntdelete.Click += bntdelete_Click;
             // 
             // Clientstable
             // 
@@ -99,7 +101,7 @@
             Controls.Add(Clientstable);
             Controls.Add(bntdelete);
             Controls.Add(btnedit);
-            Controls.Add(bntedit);
+            Controls.Add(bntadd);
             Controls.Add(label1);
             Name = "Form1";
             Text = "Client Manager";
@@ -110,7 +112,7 @@
         #endregion
 
         private Label label1;
-        private Button bntedit;
+        private Button bntadd;
         private Button btnedit;
         private Button bntdelete;
         private DataGridView Clientstable;

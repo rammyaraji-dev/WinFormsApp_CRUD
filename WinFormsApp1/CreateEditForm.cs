@@ -19,11 +19,23 @@ namespace WinFormsApp1
             this.DialogResult=DialogResult.Cancel;
         }
 
-      
+       private int clientId = 0;
+        public void EditClient(Clients client)
+        {
+            this.Text = "Edit Client";
+            this.label1.Text = "Edit Client";
+            this.txtFirstName.Text = client.firstname;
+            this.txtLastName.Text = client.lastname;
+            this.txtEmail.Text = client.email;
+            this.txtPhone.Text = client.phone;
+            this.txtAddress.Text = client.address;
+            this.clientId= client.id;
+        }
+
         private void BtnSave_Click(object sender, EventArgs e)
         {
             Clients clients = new Clients();
-            clients.id = 0;
+            clients.id = this.clientId;
             clients.firstname = txtFirstName.Text;
             clients.lastname = txtLastName.Text;
             clients.email = txtEmail.Text;
@@ -31,8 +43,15 @@ namespace WinFormsApp1
             clients.address = txtAddress.Text;
 
             var repo = new Repository.ClientRepository();
+            if(clients.id == 0)
+            { 
+             
             repo.createClient(clients);
-
+            }
+            else
+            {
+                repo.updateClient(clients);
+            }
             this.DialogResult = DialogResult.OK;
         }
 

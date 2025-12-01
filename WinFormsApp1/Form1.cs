@@ -36,11 +36,50 @@ namespace WinFormsApp1
             this.Clientstable.DataSource = dataTable;
         }
 
-        private void bntedit_Click(object sender, EventArgs e)
+        private void bntadd_Click(object sender, EventArgs e)
         {
             CreateEditForm createEditForm = new CreateEditForm();
-            if(createEditForm.ShowDialog() == DialogResult.OK)
+            if (createEditForm.ShowDialog() == DialogResult.OK)
             {
+                ReadClients();
+            }
+        }
+
+        private void btnedit_Click(object sender, EventArgs e)
+        {
+            var val = this.Clientstable.SelectedRows[0].Cells[0].Value.ToString();
+            if (val == null || val.Length == 0) return;
+            int clientId = int.Parse(val);
+
+            var repo = new Repository.ClientRepository();
+            var client = repo.GetClients(clientId);
+            if (client == null) return;
+
+            CreateEditForm createEditForm = new CreateEditForm();
+            createEditForm.EditClient(client); // Call EditClient on the CreateEditForm instance, passing the client object
+            if (createEditForm.ShowDialog() == DialogResult.OK)
+            {
+                ReadClients();
+            }
+
+
+        }
+
+        private void bntdelete_Click(object sender, EventArgs e)
+        {
+            var val = this.Clientstable.SelectedRows[0].Cells[0].Value.ToString();
+            if (val == null || val.Length == 0) return;
+            int clientId = int.Parse(val);
+
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want to delete this client?", "Confirm Delete", MessageBoxButtons.YesNo);
+            if (DialogResult == DialogResult.No)
+            {
+                return;
+            }
+            else
+            {
+                var repo = new Repository.ClientRepository();
+                repo.deleteClient(clientId);
                 ReadClients();
             }
         }

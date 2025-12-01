@@ -43,6 +43,7 @@
             txtAddress = new TextBox();
             BtnSave = new Button();
             BtnCancel = new Button();
+            lblid = new Label();
             SuspendLayout();
             // 
             // label1
@@ -171,11 +172,20 @@
             BtnCancel.UseVisualStyleBackColor = true;
             BtnCancel.Click += BtnCancel_Click;
             // 
+            // lblid
+            // 
+            lblid.AutoSize = true;
+            lblid.Location = new Point(244, 71);
+            lblid.Name = "lblid";
+            lblid.Size = new Size(0, 20);
+            lblid.TabIndex = 15;
+            // 
             // CreateEditForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(lblid);
             Controls.Add(BtnCancel);
             Controls.Add(BtnSave);
             Controls.Add(txtAddress);
@@ -214,5 +224,6 @@
         private TextBox txtAddress;
         private Button BtnSave;
         private Button BtnCancel;
+        private Label lblid;
     }
 }
